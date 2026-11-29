@@ -1,0 +1,13 @@
+{
+  "name": "Orbit",
+  "short_name": "Orbit",
+  "description": "Say it messy. Orbit turns it into a clear task, reminds you, and writes your day.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Orbit</title>
+  <meta name="description" content="Leo's personal task orbit: tidy thoughts into clear tasks, with voice, reminders and a daily summary.">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <button class="brand" id="brand" aria-label="Orbit home">
+      <span class="brand-dot"></span><span>orbit</span>
+    </button>
+    <div class="top-actions">
+      <button class="chip" id="openDay" aria-label="Open today's summary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+        <span>Today's page</span>
+      </button>
+      <button class="icon-btn" id="openSettings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="orb-stage" id="orbStage">
+        <canvas id="orb" aria-hidden="true"></canvas>
+        <div class="orbit-labels" id="orbitLabels"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow" id="today"></p>
+        <h1 class="greet" id="greet">Hey Leo</h1>
+        <p class="pulse-line" id="pulseLine"></p>
+      </div>
+      <div class="next-up" id="nextUp" hidden>
+        <span class="next-label">Next up</span>
+        <button class="next-title" id="nextTitle"></button>
+        <div class="roll" id="nextRoll" aria-live="off"></div>
+        <button class="ghost-btn" id="nextFocus">Focus</button>
+      </div>
+    </section>
+
+    <section class="board">
+      <div class="tabs" role="tablist" id="tabs">
+        <span class="tab-pill" id="tabPill"></span>
+        <button role="tab" data-tab="today" aria-selected="true">Today</button>
+        <button role="tab" data-tab="soon">Coming up</button>
+        <button role="tab" data-tab="answers">Needs answer <b class="count" id="answerCount"></b></button>
+        <button role="tab" data-tab="done">Done</button>
+      </div>
+      <ul class="list" id="list" aria-live="polite"></ul>
+      <div class="empty" id="empty" hidden></div>
+    </section>
+  </main>
+
+  <form class="dock" id="dock" autocomplete="off">
+    <div class="dock-inner">
+      <button type="button" class="mic" id="mic" aria-label="Talk to Orbit">
+        <canvas id="micOrb" width="88" height="88" aria-hidden="true"></canvas>
+      </button>
+      <div class="field">
+        <textarea id="capture" rows="1" placeholder="Say it messy. Orbit cleans it up." aria-label="What do you need to do?"></textarea>
+        <div class="partial" id="partial" aria-hidden="true"></div>
+      </div>
+      <button type="submit" class="send" id="send" aria-label="Tidy into a task">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="dock-hint" id="dockHint"><kbd>/</kbd> to type &middot; hold <kbd>Space</kbd> to talk</div>
+  </form>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="grip" id="grip"><span></span></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </section>
+
+  <section class="focus" id="focus" hidden aria-label="Focus mode">
+    <canvas id="focusOrb" aria-hidden="true"></canvas>
+    <button class="icon-btn focus-close" id="focusClose" aria-label="Leave focus">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="focus-copy">
+      <p class="eyebrow" id="focusWhen"></p>
+      <h2 id="focusTitle"></h2>
+      <div class="roll big" id="focusRoll"></div>
+      <ol class="focus-steps" id="focusSteps"></ol>
+      <button class="primary" id="focusDone">Mark done</button>
+    </div>
+  </section>
+
+  <section class="day" id="day" hidden aria-label="Today's page">
+    <div class="day-inner" id="dayInner"></div>
+  </section>
+
+  <ol class="toaster" id="toaster" aria-live="polite"></ol>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
